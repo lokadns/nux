@@ -13,6 +13,10 @@ TARGET_YEAR=$(date -d "yesterday" +%Y)
 mkdir -p "$YEARLY_DIR"
 echo "[$(date)] Start compiling yearly archive for ${TARGET_YEAR} ..."
 
+# Change working directory to GIT and update/pull the repository
+cd "$DIR_GIT"
+#git pull -q origin main
+
 if ls "${MONTHLY_DIR}/abuse-monthly-${TARGET_YEAR}-"*.csv 1> /dev/null 2>&1; then
 
     OUTPUT_YEARLY="${YEARLY_DIR}/abuse-${TARGET_YEAR}.csv"
@@ -34,6 +38,11 @@ if ls "${MONTHLY_DIR}/abuse-monthly-${TARGET_YEAR}-"*.csv 1> /dev/null 2>&1; the
 
     TOTAL_IP=$(($(wc -l < "$OUTPUT_YEARLY") - 1))
     echo "[$(date)] Finished: total $TOTAL_IP unique IPs in $TARGET_YEAR)."
+
+    #git add "$OUTPUT_YEARLY"
+    #git commit -m "Monthly arcive updated"
+    #git branch -M main
+    #git push -q -u origin main || true
 
 else
     echo "[$(date)] Monthly CSV files not found."
