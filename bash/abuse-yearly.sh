@@ -11,7 +11,7 @@ YEARLY_DIR="$DIR_GIT/archive/yearly"
 TARGET_YEAR=$(date -d "yesterday" +%Y)
 
 mkdir -p "$YEARLY_DIR"
-echo "[$(date)] Start compiling yearly archive for ${TARGET_YEAR}..."
+echo "[$(date)] Start compiling yearly archive for ${TARGET_YEAR} ..."
 
 if ls "${MONTHLY_DIR}/abuse-monthly-${TARGET_YEAR}-"*.csv 1> /dev/null 2>&1; then
 
