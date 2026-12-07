@@ -40,7 +40,7 @@ if ls "${MONTHLY_DIR}/abuse-monthly-${TARGET_YEAR}-"*.csv 1> /dev/null 2>&1; the
     echo "[$(date)] Finished: total $TOTAL_IP unique IPs in $TARGET_YEAR)."
 
     #git add "$OUTPUT_YEARLY"
-    #git commit -m "Monthly arcive updated"
+    #git commit -m "Yearly archive updated"
     #git branch -M main
     #git push -q -u origin main || true
 
