@@ -39,7 +39,7 @@ if ls "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv 1> /dev/null 2>&1; then
     echo "[$(date)] Finished: total $TOTAL_IP unique IP addresses)."
 
     #git add "$OUTPUT_MONTHLY"
-    #git commit -m "Monthly arcive updated"
+    #git commit -m "Monthly archive updated"
     #git branch -M main
     #git push -q -u origin main || true
 
