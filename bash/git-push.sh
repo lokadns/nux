@@ -6,7 +6,7 @@ total_added=0
 
 # Move to GIT_DIR 
 cd "$DIR_GIT" || exit 1
-git pull origin main #you can disable it if you are sure there are no changes on Github.
+git pull origin main #you can disable it if you sure there are no changes on Github.
 
 # Git status --porcelain
 GIT_STATUS=$(git status --porcelain)
@@ -39,7 +39,7 @@ if [ -n "$MODIFIED_FILES" ]; then
     done
 fi
 
-# Eksekusi commit dan push HANYA jika ada file yang ditambahkan
+# Execute commit dan push
 if [ "$total_added" -gt 0 ]; then 
     git commit -q -m "Added $total_added file(s) into git"
     git push -q origin main
