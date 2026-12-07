@@ -7,10 +7,10 @@ MIKROTIK_IP="[MIKROTIK-IP-ADDRESS]-OR-HOST"
 # Before proceed this script, first add SSH KEY to RouterOS
 SSH_KEY="/home/[MY-LINUX-USER]/.ssh/id_ed25519"
 
-# Folder on MikroTik
+# Directory on MikroTik
 REMOTE_DIR="/usb2/abuse/folder"
 
-# Folder on LINUX
+# Directory on LINUX
 DIR_GIT="/opt/www/git"
 TEMP_DIR="$DIR_GIT/tmp"
 TEMP_ARCHIVE="$TEMP_DIR/daily"
@@ -43,7 +43,7 @@ if ls "$TEMP_DIR"/ip-${TARGET_DATE}-*.txt 1> /dev/null 2>&1; then
     echo "[$(date)] Finished! Total: $TOTAL_RAW | Unique IP: $TOTAL_UNIQ"
 
     # 3. Delete file from MikroTik (optional)
-    ssh -i "$SSH_KEY" "${MIKROTIK_USER}@${MIKROTIK_IP}" "/file remove [find name~\"fdisk/XBlacklist/ip-${TARGET_DATE}-\"]"
+    ssh -i "$SSH_KEY" "${MIKROTIK_USER}@${MIKROTIK_IP}" "/file remove [find name~\"${REMOTE_DIR}/ip-${TARGET_DATE}-\"]"
 
     rm -f "$TEMP_DIR"/ip-${TARGET_DATE}-*.txt
 
