@@ -11,7 +11,7 @@ MONTHLY_DIR="$DIR_GIT/archive/monthly"
 TARGET_MONTH=$(date -d "yesterday" +%Y-%m)
 
 mkdir -p "$MONTHLY_DIR"
-echo "[$(date)] Start compiling monthly archive..."
+echo "[$(date)] Start compiling monthly archive for ${TARGET_MONTH} ..."
 
 if ls "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv 1> /dev/null 2>&1; then
 
@@ -31,9 +31,9 @@ if ls "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv 1> /dev/null 2>&1; then
         }
     }' "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv | sort -t',' -k2 -rn >> "$OUTPUT_MONTHLY"
 
-    TOTAL_MONTHLY=$(($(wc -l < "$OUTPUT_MONTHLY") - 1))
-    echo "[$(date)] Finished: total $TOTAL_MONTHLY unique IP addresses)."
+    TOTAL_IP=$(($(wc -l < "$OUTPUT_MONTHLY") - 1))
+    echo "[$(date)] Finished: total $TOTAL_IP unique IP addresses)."
 
 else
-    echo "[$(date)] Daily CSV file not found for $TARGET_MONTH."
+    echo "[$(date)] Daily CSV file not found."
 fi
