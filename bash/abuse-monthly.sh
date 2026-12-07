@@ -13,6 +13,10 @@ TARGET_MONTH=$(date -d "yesterday" +%Y-%m)
 mkdir -p "$MONTHLY_DIR"
 echo "[$(date)] Start compiling monthly archive for ${TARGET_MONTH} ..."
 
+# Change working directory to GIT and update/pull the repository
+cd "$DIR_GIT"
+#git pull -q origin main
+
 if ls "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv 1> /dev/null 2>&1; then
 
     OUTPUT_MONTHLY="${MONTHLY_DIR}/abuse-monthly-${TARGET_MONTH}.csv"
@@ -33,6 +37,11 @@ if ls "${ARCHIVE_DIR}/abuse-daily-${TARGET_MONTH}-"*.csv 1> /dev/null 2>&1; then
 
     TOTAL_IP=$(($(wc -l < "$OUTPUT_MONTHLY") - 1))
     echo "[$(date)] Finished: total $TOTAL_IP unique IP addresses)."
+
+    #git add "$OUTPUT_MONTHLY"
+    #git commit -m "Monthly arcive updated"
+    #git branch -M main
+    #git push -q -u origin main || true
 
 else
     echo "[$(date)] Daily CSV file not found."
