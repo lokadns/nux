@@ -5,7 +5,7 @@ MIKROTIK_USER="[MIKROTIK-SCP-USER]"
 MIKROTIK_IP="[MIKROTIK-IP-ADDRESS]-OR-HOST"
 
 # Before proceed this script, first add SSH KEY to RouterOS
-SSH_KEY="/home/user/.ssh/id_ed25519"
+SSH_KEY="/home/[MY-LINUX-USER]/.ssh/id_ed25519"
 
 # Folder on MikroTik
 REMOTE_DIR="/usb2/abuse/folder"
