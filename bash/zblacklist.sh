@@ -52,10 +52,10 @@ if [ -s "$COMBINED_TMP" ]; then
     chmod 644 "$OUTPUT_ADDR_LIST"
 
     # Log success 
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - [Success] File zblacklist.rsc dan zblacklist.txt berhasil dibuat."
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - [Success] zblacklist.rsc and zblacklist.txt has been created."
 else
     # Log error
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - [Error] Gagal mengunduh atau semua file."
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - [Error] Can not download the file(s) from the sources."
 fi
 
 # Remove tmp file
